@@ -1,0 +1,15 @@
+# Linkedinio workspace settings. Written by /li-onboard; edit freely.
+engine: linkedinio
+engine_version: 0.1.0
+owner: ""                # how you sign; never sent anywhere
+language: en
+timezone: ""             # e.g. Europe/London
+cadence:
+  posts_per_week: 3
+  days: [tue, wed, thu]
+  time: "08:30"
+review_versions: 2       # versions delivered per post
+audience_mix:            # target share of posts; names must match context/audiences.md
+  # patients: 0.4
+link_policy: none        # none | profile_pointer | link_in_post | link_in_comment (learner may propose tests)
+destination: ""          # main URL; per-audience pages live in context/destination.md

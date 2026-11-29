@@ -1,0 +1,10 @@
+{
+  "name": "linkedinio",
+  "version": "0.1.0",
+  "description": "A self-learning LinkedIn content system for Claude Code: interviews you, researches your audience and market, generates scored post ideas, writes posts in your voice that make the right people want to visit your site, and learns from your ratings and real results. Your context and posts live in your own repo.",
+  "author": { "name": "SheikhSakhi" },
+  "homepage": "https://github.com/SheikhSakhi/linkedinio",
+  "repository": "https://github.com/SheikhSakhi/linkedinio",
+  "license": "MIT",
+  "keywords": ["linkedin", "content", "writing", "marketing", "personal-brand", "agents"]
+}

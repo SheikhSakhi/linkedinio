@@ -1,0 +1,11 @@
+{
+  "name": "linkedinio",
+  "owner": { "name": "SheikhSakhi" },
+  "plugins": [
+    {
+      "name": "linkedinio",
+      "source": "./",
+      "description": "Self-learning LinkedIn content system: interview, research, scored ideas, posts in your voice, learning loop."
+    }
+  ]
+}
