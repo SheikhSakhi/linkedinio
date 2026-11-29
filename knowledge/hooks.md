@@ -16,7 +16,8 @@ The hook is the first 1-2 lines, before "…see more". It must make one specific
 | H10 | Build log | A real decision from building something | "We trained our own model for less than a used car costs. Here's what we cut." |
 
 ## Rules
-- The hook must be true and the post must pay it off. A hook the body doesn't deliver is a broken promise.
+- The hook must be true and the post must pay it off in full. A hook the body doesn't deliver is clickbait, and readers punish it the second time.
+- Catchy comes from specificity and truth, not from withholding. Never hide the point to force "see more"; hide nothing, just start with the most surprising true part.
 - No hype words, no emoji openers, no "I'm excited to announce", no "Let's talk about".
 - Write 5 hooks for every post; the critic picks the strongest 2 and says why.
 - Rotate: the same hook type at most twice in a row unless the learner marks it a winner.

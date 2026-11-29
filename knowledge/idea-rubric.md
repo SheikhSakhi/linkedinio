@@ -1,6 +1,8 @@
 # Idea rubric: what "catchy" means here
 
-"Catchy" without a definition becomes clickbait. An idea is scored 1-5 on six criteria. Total out of 30. Ideas below 20 are not written.
+The goal is not clickbait. The goal is **catchy and deep: real understanding, in simple words.** The hook earns the read; the depth earns the trust; the trust earns the profile visit. A post that stops people and teaches nothing burns the audience.
+
+An idea is scored 1-5 on eight criteria. Total out of 40. Ideas below 28 are not written, and any idea scoring below 3 on **Insight** or **Plain words** is dropped whatever its total.
 
 | Criterion | 5 means | 1 means |
 |---|---|---|
@@ -10,8 +12,10 @@
 | **Desire bridge** | The want it creates is exactly what the destination delivers | No link between post and destination |
 | **Only-you** | Only this author could write it (their experience, data, product, vantage point) | Anyone could post it |
 | **Freshness** | New angle versus the workspace's history and the niche this month | Repeats a recent post or a saturated take |
+| **Insight** | The reader understands *why* something happens (a mechanism, a cause, a hidden link) and can say the new understanding in one sentence afterwards | Says *what* without *why*; or teases and withholds |
+| **Plain words** | The deep idea fits in words a tired 14-year-old would follow; no jargon, or jargon explained in one line | Needs expertise to follow; abstract nouns doing the work |
 
-The learner adjusts weights per workspace: when ratings and results show one criterion predicts winners better, it records the new weights in `insights/learnings.md` under "Idea weights". Default weights are all 1.0.
+The learner adjusts weights per workspace: when ratings and results show one criterion predicts winners better, it records the new weights in `insights/learnings.md` under "Idea weights". Default weights are all 1.0, except Insight 1.5 (depth is the point).
 
 ## Idea card (the shape every idea takes in `ideas/backlog.md`)
 
@@ -21,6 +25,16 @@ The learner adjusts weights per workspace: when ratings and results show one cri
 - Hook draft: "<first line>"
 - The want: <what the reader will want to see more of, and where on the destination it lives>
 - Proof available: <story / artifact / number + source, or "needs research: …">
-- Score: stop <n> · pain <n> · proof <n> · bridge <n> · only-you <n> · fresh <n> = <total>/30
+- The insight (one sentence the reader will take away): <…>
+- Score: stop <n> · pain <n> · proof <n> · bridge <n> · only-you <n> · fresh <n> · insight <n> · plain <n> = <total>/40
 - Status: new | drafted <date> | posted <date> | dropped (<reason>)
 ```
+
+## Catchy vs clickbait (the test)
+
+| Catchy and deep | Clickbait |
+|---|---|
+| The hook is a true, specific thing the body explains | The hook promises something the body doesn't deliver |
+| The reader leaves knowing something useful even if they never click | The value is "on the website"; the post is a trailer |
+| Curiosity comes from wanting *more* of something real | Curiosity comes from withheld information |
+| Simple words for a deep idea | Big words for a shallow idea |

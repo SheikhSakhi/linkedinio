@@ -6,6 +6,7 @@ Commands:
   utm <slug> <url>                   print the URL with UTM tags for one post
   add-metrics <slug> key=value ...   append or update a row in insights/metrics.csv
   score [--json]                     score every post with metrics against the workspace median
+  readability <file or text>         reading grade, long sentences and long words (plain-words check)
 
 Run from inside a workspace (a folder with linkedinio.yaml) or pass --workspace <dir>.
 Standard library only.
@@ -14,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import shutil
 import statistics
 import sys
@@ -199,6 +201,44 @@ def cmd_score(ws: Path, argv: list[str]) -> None:
         print(f"\nby {key}: " + "; ".join(f"{k} {v['mean_score']} ({v['runs']})" for k, v in g.items()))
 
 
+def syllables(word: str) -> int:
+    w = re.sub(r"[^a-z]", "", word.lower())
+    if not w:
+        return 0
+    if len(w) <= 3:
+        return 1
+    w = re.sub(r"(?:[^laeiouy]es|[^laeiouy]ed|[^laeiouy]e)$", "", w)
+    w = re.sub(r"^y", "", w)
+    return max(1, len(re.findall(r"[aeiouy]{1,2}", w)))
+
+
+def cmd_readability(argv: list[str]) -> None:
+    if not argv:
+        sys.exit("usage: li.py readability <file or text>")
+    arg = " ".join(argv)
+    p = Path(argv[0])
+    text = p.read_text(encoding="utf-8") if len(argv) == 1 and p.is_file() else arg
+    text = re.sub(r"^---.*?---\s*", "", text, flags=re.S)  # front matter
+    text = re.sub(r"^#.*$", "", text, flags=re.M)            # markdown headings
+    sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n+", text) if re.search(r"[A-Za-z]", x)]
+    words = re.findall(r"[A-Za-z][A-Za-z'’-]*", text)
+    if not words or not sentences:
+        sys.exit("no text")
+    syl = [syllables(w) for w in words]
+    wps = len(words) / len(sentences)
+    spw = sum(syl) / len(words)
+    grade = 0.39 * wps + 11.8 * spw - 15.59  # Flesch-Kincaid grade level
+    long_sent = [x for x in sentences if len(re.findall(r"[A-Za-z]+", x)) > 20]
+    hard = sorted({w for w, n in zip(words, syl) if n >= 4 and not w[0].isupper()})
+    print(f"grade {grade:.1f} (target <= 8; patients <= 7) · {len(words)} words · {len(sentences)} sentences · {wps:.1f} words/sentence")
+    if long_sent:
+        print("sentences over 20 words:")
+        for x in long_sent:
+            print(f"  - {x}")
+    if hard:
+        print("long words (4+ syllables), check each is needed or explained: " + ", ".join(hard))
+
+
 def main() -> None:
     argv = sys.argv[1:]
     if not argv or argv[0] in {"-h", "--help", "help"}:
@@ -212,6 +252,8 @@ def main() -> None:
     elif cmd == "add-metrics":
         ws = find_workspace(rest)
         cmd_add_metrics(ws, rest)
+    elif cmd == "readability":
+        cmd_readability(rest)
     elif cmd == "score":
         ws = find_workspace(rest)
         cmd_score(ws, rest)

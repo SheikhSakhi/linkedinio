@@ -1,6 +1,6 @@
 # linkedinio
 
-A self-learning LinkedIn content system for **Claude Code**. It interviews you, researches your market and your audience the way you would, generates post ideas scored for being catchy *and* true, writes posts in your voice that make the right readers want to visit your site without asking them to, and learns from every rating, every edit you make and every real result.
+A self-learning LinkedIn content system for **Claude Code**. It interviews you, researches your market and your audience the way you would, generates post ideas scored for being catchy, deep and true (real insight in simple words, never clickbait), writes posts in your voice that make the right readers want to visit your site without asking them to, and learns from every rating, every edit you make and every real result.
 
 **Your content never lives here.** Linkedinio is the engine. Your voice, audiences, drafts and results live in your own (private) repo, the *workspace*. Updating the engine never touches your workspace.
 
@@ -11,7 +11,7 @@ A self-learning LinkedIn content system for **Claude Code**. It interviews you, 
                    │
 /li-research ─► research/ (market, evidence, the words your audience uses)
                    │
-/li-ideas ────► ideas/backlog.md (scored: stop power, felt pain, proof, desire bridge, only-you, freshness)
+/li-ideas ────► ideas/backlog.md (scored /40: stop power, pain, proof, bridge, only-you, freshness, insight, plain words)
                    │
 /li-post ─────► strategist ─► writer ─► critic ─► draft for you to approve
                    │
@@ -25,9 +25,9 @@ you rate / edit / post ─► /li-learn ─► insights/learnings.md ─► ever
 
 The post doesn't ask for the click. It shows enough of something real that the right reader wants the rest, opens your profile, and clicks through from there. Links in the post body lose reach, so by default there are none; the learner can test link placement on your own data. Details: [knowledge/pull-funnel.md](knowledge/pull-funnel.md).
 
-## What "catchy" means here
+## Catchy and deep, never clickbait
 
-Every idea is scored 1-5 on six criteria ([knowledge/idea-rubric.md](knowledge/idea-rubric.md)); only 20+/30 gets written. The learner re-weights the criteria from your ratings and results, so "catchy" becomes what works for *your* audience. About 30% of ideas deliberately test something new so the system keeps learning.
+The goal is real understanding in simple words: a hook that stops the right reader, then an insight (the *why*, not just the *what*) they keep even if they never click. Every idea is scored 1-5 on eight criteria ([knowledge/idea-rubric.md](knowledge/idea-rubric.md)): stop power, felt pain, proof, desire bridge, only-you, freshness, **insight** and **plain words**. Only 28+/40 gets written, and an idea weak on insight or plain words is dropped whatever its total. The critic checks the reading level of every draft. The learner re-weights the criteria from your ratings and results, so "catchy" becomes what works for *your* audience. About 30% of ideas deliberately test something new so the system keeps learning.
 
 ## Install
 
@@ -53,7 +53,7 @@ Requirements: Claude Code, python3 (standard library only), git.
 | `/li-onboard` | The interview. Imports what you already have (posts, brand files, site), asks only what's missing, creates your workspace. |
 | `/li-research [topic\|audience\|niche]` | News, evidence and debates in your niche; the exact words your audience uses. Sourced, dated reports. |
 | `/li-ideas [n] [audience]` | Scored ideas, balanced across your audiences, tuned by what has worked. |
-| `/li-post <idea id or words>` | Strategy brief, 5 hooks, 2 versions, critic gates (stop test, payoff, voice, AI slop, truth, compliance). |
+| `/li-post <idea id or words>` | Strategy brief, 5 hooks, 2 versions, critic gates (stop test, full payoff, insight, plain words, voice, AI slop, truth, compliance). |
 | `/li-learn` | Rating, your edited final text, or analytics → rules every run reads. |
 | `/li-review [profile]` | Weekly scores against your own median, funnel report, one experiment. Profile audit. |
 | `/li-daily` | The scheduled run: research, ideas, one finished draft for approval. |

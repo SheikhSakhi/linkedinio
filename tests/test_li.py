@@ -56,6 +56,14 @@ class LiTest(unittest.TestCase):
         self.assertEqual(out["groups"]["hook"]["H1"]["runs"], 2)
         self.assertIn("by hook", run("score", cwd=self.ws).stdout)
 
+    def test_readability(self):
+        simple = run("readability", "The cat sat. It was warm. We went home.", cwd=self.ws)
+        hard = run("readability", "Multidisciplinary interdisciplinary collaboration necessitates comprehensive organizational transformation initiatives.", cwd=self.ws)
+        g = lambda r: float(r.stdout.split()[1])
+        self.assertLess(g(simple), 4)
+        self.assertGreater(g(hard), 12)
+        self.assertIn("long words", hard.stdout)
+
     def test_bad_metric_rejected(self):
         run("init", ".", cwd=self.ws)
         r = run("add-metrics", "a", "likes=5", cwd=self.ws)

@@ -31,6 +31,6 @@ Use one per post. The strategist names which one.
 ## Hard rules
 
 - **No direct ask by default**: no "click the link", "DM me", "link in comments 👇", "follow for more". The workspace's `link_policy` can allow a quiet profile pointer or a link in some posts; the learner tests it.
-- **The post must be worth reading even if nobody clicks.** Value first. A teaser without substance is clickbait, and readers punish it the second time.
+- **The post must be worth reading even if nobody clicks.** It gives the full insight, in simple words. The want comes from seeing something real and wanting more of it, never from withheld information. A teaser without substance is clickbait.
 - **One audience per post.** A post written for everyone moves no one.
 - **The want must match the destination.** Never make people want something the destination doesn't have.

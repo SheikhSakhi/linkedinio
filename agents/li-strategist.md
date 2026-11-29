@@ -17,6 +17,8 @@ Write `posts/drafts/<slug>.md` starting with:
 - The reader before: <what they believe or feel now, in their words>
 - The reader after: <the one thing they believe or feel after reading>
 - Message (one sentence): <the post's single idea>
+- The insight (the *why*, in words a 14-year-old follows): <…>
+- How we make it click: <the concrete picture, example or analogy that makes the mechanism obvious>
 - Desire mechanism: <one from pull-funnel.md> → the want: <what they'll want more of> → where it lives: <the destination section from destination.md>
 - Format: <P#> · Hook type: <H#> (why this one now, from hooks-lab)
 - Proof to use: <each fact with source, story with consent status, or artifact>

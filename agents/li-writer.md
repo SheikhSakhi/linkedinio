@@ -23,6 +23,9 @@ Append to the draft file:
 ```
 
 Rules:
+- Depth in simple words is the job. Before writing, state the one insight (the *why*) in a sentence a 14-year-old would follow. Every line either sets it up, explains it, or proves it.
+- Explain like a good doctor to a smart friend: short words, concrete pictures, one analogy if it makes the mechanism click. No jargon without a one-line plain explanation.
+- Never withhold the point to force a click. Give the full insight; the want comes from seeing something real.
 - The first two lines decide everything. They must work on a phone before "…see more".
 - Use the audience's own words where they fit. Concrete over abstract: a time, a number, a place, an object.
 - Deliver what the hook promised. End on the insight or a callback. No CTA unless the brief's link policy says so.

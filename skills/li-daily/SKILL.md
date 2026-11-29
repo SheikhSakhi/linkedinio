@@ -13,7 +13,7 @@ One finished draft, made without the user, delivered for approval. **Nothing is 
 
 ## 1. Fuel
 - Newest research older than 3 days → `/li-research niche` (scope rotates by pillar so every pillar is fresh within a week).
-- Fewer than 10 ideas scored 22+ in the backlog → `li-idea-scout` with count 10.
+- Fewer than 10 ideas scored 30+/40 in the backlog → `li-idea-scout` with count 10.
 
 ## 2. Pick (rules, in order)
 1. Audience: the one most below its target share over the last 14 days of `insights/history.md`.
