@@ -7,11 +7,11 @@ A self-learning LinkedIn content system for **Claude Code**. It interviews you, 
 ## How it works
 
 ```
-/li-onboard ─► context/ (you, audiences, destination, voice, limits)
+/li-onboard ─► context/ (your point of view, you, audiences, destination, voice, limits)
                    │
 /li-research ─► research/ (market, evidence, the words your audience uses)
                    │
-/li-ideas ────► ideas/backlog.md (scored /40: stop power, pain, proof, bridge, only-you, freshness, insight, plain words)
+/li-ideas ────► ideas/backlog.md (scored /40, each anchored to a belief in thesis.md)
                    │
 /li-post ─────► strategist ─► writer ─► critic ─► draft for you to approve
                    │
@@ -27,7 +27,9 @@ The post doesn't ask for the click. It shows enough of something real that the r
 
 ## Catchy and deep, never clickbait
 
-The goal is real understanding in simple words: a hook that stops the right reader, then an insight (the *why*, not just the *what*) they keep even if they never click. Every idea is scored 1-5 on eight criteria ([knowledge/idea-rubric.md](knowledge/idea-rubric.md)): stop power, felt pain, proof, desire bridge, only-you, freshness, **insight** and **plain words**. Only 28+/40 gets written, and an idea weak on insight or plain words is dropped whatever its total. The critic checks the reading level of every draft. The learner re-weights the criteria from your ratings and results, so "catchy" becomes what works for *your* audience. About 30% of ideas deliberately test something new so the system keeps learning.
+The goal is real understanding in simple words: a hook that stops the right reader, then an insight (the *why*, not just the *what*) they keep even if they never click. Every idea is scored 1-5 on eight criteria ([knowledge/idea-rubric.md](knowledge/idea-rubric.md)): stop power, felt pain, proof, desire bridge, **point of view**, freshness, **insight** and **plain words**. Only 28+/40 gets written, and an idea weak on insight, plain words or point of view is dropped whatever its total.
+
+**Opinion over summary.** Research supplies the topic; your `context/thesis.md` supplies the point. Every idea names the belief it applies, and news posts follow one shape: what happened, your take, back to your point. The critic checks the reading level of every draft. The learner re-weights the criteria from your ratings and results, so "catchy" becomes what works for *your* audience. About 30% of ideas deliberately test something new so the system keeps learning.
 
 ## Install
 

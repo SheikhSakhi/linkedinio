@@ -13,6 +13,7 @@ Each format has an id the learner tracks. The strategist picks the format from t
 | P7 | Comparison | Clinic owners, founders | Ordinary approach vs different approach on 3-4 dimensions, fair to both. |
 | P8 | Carousel (document) | Breakdowns, frameworks | 6-10 slides, one idea each, cover slide = hook. Draft as slide-by-slide text. |
 | P9 | Series episode | Any | A recurring named format with an episode number. |
+| P10 | News reaction | Founders, doctors, clinic owners | What happened (one line, sourced) → my honest take → back to my point (a thesis belief) → what it means for the reader. Never just report. |
 
 ## Shared rules
 - One audience, one idea, one desire mechanism per post.

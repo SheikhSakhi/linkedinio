@@ -8,6 +8,7 @@ A folder is a workspace when it has `linkedinio.yaml` at its root. Skills look i
 <your-repo>/
 ├── linkedinio.yaml            settings: name, language, cadence, audience mix, link policy, engine version
 ├── context/                   written by /li-onboard, refined by the learner; every agent reads it
+│   ├── thesis.md              your point of view: the beliefs every post returns to (most important file)
 │   ├── profile.md             who you are, credibility, proof points (true, as written)
 │   ├── audiences.md           one section per audience: pains, life, words they use, current belief,
 │   │                          belief to shift, what makes them want to click, what they must never feel
@@ -33,8 +34,9 @@ A folder is a workspace when it has `linkedinio.yaml` at its root. Skills look i
 
 ## Rules for the engine
 
-1. **Read before writing.** Every agent reads `context/*`, `insights/learnings.md`, and the relevant part of `ideas/backlog.md` before producing anything.
-2. **Nothing invented.** No made-up numbers, studies, quotes, or patient or customer stories presented as real. Composite or illustrative stories are labelled as such in the post.
-3. **Never posts.** Linkedinio drafts. You post. (LinkedIn's terms restrict automation on personal profiles; scraping is out.)
-4. **Memory lives in git.** Cloud containers reset. Each skill ends by committing the workspace files it changed.
-5. **Your edits are data.** When you change a draft before posting, the published text is saved and the learner compares it with the draft.
+1. **Opinion over summary.** Research supplies the topic; `context/thesis.md` supplies the point. Every idea and post names the belief it applies.
+2. **Read before writing.** Every agent reads `context/*`, `insights/learnings.md`, and the relevant part of `ideas/backlog.md` before producing anything.
+3. **Nothing invented.** No made-up numbers, studies, quotes, or patient or customer stories presented as real. Composite or illustrative stories are labelled as such in the post.
+4. **Never posts.** Linkedinio drafts. You post. (LinkedIn's terms restrict automation on personal profiles; scraping is out.)
+5. **Memory lives in git.** Cloud containers reset. Each skill ends by committing the workspace files it changed.
+6. **Your edits and idea feedback are data.** When you change a draft before posting, the published text is saved and the learner compares it with the draft.

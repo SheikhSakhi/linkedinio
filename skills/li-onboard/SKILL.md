@@ -35,6 +35,12 @@ Ask 3-5 questions per round. Follow up on vague answers with "give me an example
 - What must they never feel from your posts (sold to, talked down to, scared)?
 - Which audience comes first, and what share of posts should each get?
 
+**Round B2: Your point of view** → `context/thesis.md` (the most important file)
+- What do you believe about your field that most people in it don't? Push for 3-7 beliefs, each one line.
+- What is the problem you focus on? What is *not* your point (things you can mention but never lead with)?
+- When news drops in your market, what's your usual take? Pick two recent examples and get their real opinion.
+- Read back each belief in one plain sentence and ask "would you say it like that?"
+
 **Round C: Destination and "the food"** → `context/destination.md`
 - Where should interested readers end up (URL, page per audience)?
 - What will they see there that the post made them want? If the answer is "a generic homepage", say plainly that this is the weakest link in the funnel and note it as a to-do.
