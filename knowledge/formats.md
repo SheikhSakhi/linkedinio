@@ -13,6 +13,8 @@ Each format has an id the learner tracks. The strategist picks the format from t
 | P7 | Comparison | Clinic owners, founders | Ordinary approach vs different approach on 3-4 dimensions, fair to both. |
 | P8 | Carousel (document) | Breakdowns, frameworks | 6-10 slides, one idea each, cover slide = hook. Draft as slide-by-slide text. |
 | P9 | Series episode | Any | A recurring named format with an episode number. |
+| P11 | Inner monologue | Patients, doctors | 8-15 short lines of the reader's own thoughts, exactly as they think them (doubts, bargaining, small rituals) → one line that names what's going on → optional one-line return to the point. Mirror, don't teach. Composite unless real and consented. |
+| P12 | Contrast moment | Patients | One ordinary act now → what it used to cost → one line on what that means. No lesson. |
 | P10 | News reaction | Founders, doctors, clinic owners | What happened (one line, sourced) → my honest take → back to my point (a thesis belief) → what it means for the reader. Never just report. |
 
 ## Shared rules

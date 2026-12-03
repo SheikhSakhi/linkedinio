@@ -13,6 +13,8 @@ The hook is the first 1-2 lines, before "…see more". It must make one specific
 | H7 | Before / after | The gap between two states, in one line each | "Before: 200 accounts, no idea who's churning. After: the same 200, and a list of the 4 who are." |
 | H8 | Direct mirror | Second person, so precise it feels personal | "You rehearse your symptoms in the car so you don't forget them in a 7-minute visit." |
 | H9 | Question with a stake | Only if the reader genuinely can't answer it and wants to | "What happens to a patient between 4:00 pm Friday and 9:00 am Monday?" |
+| H11 | Inner voice | The first line is a thought inside someone's head, mid-stream, no setup | "Should I call? It's probably nothing." |
+| H12 | Ordinary, made precious | An everyday act described as if it were a victory | "He tied his own shoelaces and cried." |
 | H10 | Build log | A real decision from building something | "We trained our own model for less than a used car costs. Here's what we cut." |
 
 ## Rules

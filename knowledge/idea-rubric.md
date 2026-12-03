@@ -43,3 +43,7 @@ The learner adjusts weights per workspace: when ratings and results show one cri
 ## Research is the trigger, not the insight
 
 A study, a launch or a statistic is a reason to talk today. The insight is what the owner believes about it. Weak: "AI drafts made replies slower" (a finding). Strong: the owner's belief that the doctor's attention is the scarce resource, shown through that finding and through the reader's real day.
+
+## Mirror posts: insight by recognition
+
+Inner-voice (P11) and contrast (P12) posts don't explain a *why*; the reader feels it. Score **Insight** on recognition instead: would the target reader think "that's exactly what goes on in my head"? A 5 means a detail they've never said out loud. Plain words is automatic; precision of the inner voice is everything.

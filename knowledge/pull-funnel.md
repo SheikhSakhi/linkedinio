@@ -26,6 +26,8 @@ Use one per post. The strategist names which one.
 | **Identity mirror** | The reader sees themself so precisely they want to know who understands them this well | "If you've ever rewritten the same proposal at 11 pm because the client 'just wants to see options'…" |
 | **Insider glimpse** | A behind-the-scenes look at how something is built or decided | "What we threw away after our first 1,000 users." |
 | **Contrast** | Show the ordinary version next to yours without mocking it | "A CRM tells you who you called. It doesn't tell you who's about to leave." |
+| **Inner voice** | Replays the reader's own inner dialogue so exactly that they feel caught. Doesn't teach; recognition does the work. The insight arrives in one line at the end, or not at all | "Should I call? It's probably nothing. It was nothing last time." |
+| **Ordinary, made precious** | An everyday act (a run, tying shoes, a full night's sleep) seen by someone for whom it was once impossible. The contrast makes the reader feel what they never notice | A man who once ran for his life now runs for fun, and that's the whole story |
 | **Series** | A recurring named format; people come back for the next one and check the profile for the rest | "Field Notes #4" |
 
 ## Hard rules
