@@ -11,7 +11,7 @@ delve, tapestry, landscape (figurative), realm, navigate (figurative), unlock, u
 - Every paragraph the same length; every sentence the same rhythm.
 - Em dashes or en dashes as sentence glue (use a full stop or a comma), unless the user's voice file says otherwise.
 - Rhetorical questions stacked back to back.
-- A closing moral that restates the post.
+- A closing moral that restates the post. Testable: the ending is at most 2 lines, a callback or an image, and it must not repeat a line already in the body. A single naming line ("Watching is not caring.") is allowed once and doesn't count toward the "It's not X, it's Y" limit.
 - Generic claims with no who, when, where or how many.
 - Engagement-bait closers ("Comment below", "Tag someone who").
 

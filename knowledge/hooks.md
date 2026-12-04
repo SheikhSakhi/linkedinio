@@ -21,5 +21,5 @@ The hook is the first 1-2 lines, before "…see more". It must make one specific
 - The hook must be true and the post must pay it off in full. A hook the body doesn't deliver is clickbait, and readers punish it the second time.
 - Catchy comes from specificity and truth, not from withholding. Never hide the point to force "see more"; hide nothing, just start with the most surprising true part.
 - No hype words, no emoji openers, no "I'm excited to announce", no "Let's talk about".
-- Write 5 hooks for every post; the critic picks the strongest 2 and says why.
+- Write 5 hooks for every post; the critic picks the best one plus 2 alternatives and says why.
 - Rotate: the same hook type at most twice in a row unless the learner marks it a winner.

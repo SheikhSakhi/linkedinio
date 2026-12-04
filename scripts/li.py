@@ -255,7 +255,8 @@ def cmd_readability(argv: list[str]) -> None:
     grade = 0.39 * wps + 11.8 * spw - 15.59  # Flesch-Kincaid grade level
     long_sent = [x for x in sentences if len(re.findall(r"[A-Za-z]+", x)) > 20]
     hard = sorted({w for w, n in zip(words, syl) if n >= 4 and not w[0].isupper()})
-    print(f"grade {grade:.1f} (target <= 8; patients <= 7) · {len(words)} words · {len(sentences)} sentences · {wps:.1f} words/sentence")
+    chars = len("\n".join(l.rstrip() for l in text.strip().splitlines()))
+    print(f"grade {grade:.1f} (target <= 8; patients <= 7) · {chars} characters · {len(words)} words · {len(sentences)} sentences · {wps:.1f} words/sentence")
     if long_sent:
         print("sentences over 20 words:")
         for x in long_sent:
@@ -341,6 +342,8 @@ def cmd_status(ws: Path, argv: list[str]) -> None:
 
 def main() -> None:
     argv = sys.argv[1:]
+    if "--workspace" in argv and argv.index("--workspace") == 0 and len(argv) > 2:
+        argv = argv[2:3] + argv[0:2] + argv[3:]  # allow `li.py --workspace DIR <command> ...`
     if not argv or argv[0] in {"-h", "--help", "help"}:
         print(__doc__)
         return

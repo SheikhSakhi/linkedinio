@@ -79,6 +79,12 @@ class LiTest(unittest.TestCase):
         self.assertEqual([i["id"] for i in out["ideas_ready"]], ["I-001"])
         self.assertEqual([i["id"] for i in out["needs_owner"]], ["I-002"])
         self.assertEqual(len(out["drafts_to_rate"]), 1)
+        r2 = run("--workspace", str(self.ws), "status", cwd=LI.parent)
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        d = self.ws / "posts" / "drafts" / "2026-12-01-a.md"
+        d.write_text("---\nstatus: ready\n---\n## Brief\nlong brief words here.\n## Version A\nShort. Post.\n## Version B\nOther.\n")
+        r3 = run("readability", str(d), "--section", "Version A", cwd=self.ws)
+        self.assertIn("2 words", r3.stdout)
 
     def test_bad_metric_rejected(self):
         run("init", ".", cwd=self.ws)
