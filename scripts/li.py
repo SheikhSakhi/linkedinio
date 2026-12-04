@@ -213,16 +213,40 @@ def syllables(word: str) -> int:
     return max(1, len(re.findall(r"[aeiouy]{1,2}", w)))
 
 
+def extract_section(text: str, name: str | None) -> str:
+    """The post body only: a named section, else Version A, else Post, else the whole text."""
+    sections = {m.group(1).strip().lower(): m.end() for m in re.finditer(r"^##\s+(.+)$", text, flags=re.M)}
+    for want in ([name.lower()] if name else ["version a", "post"]):
+        key = next((k for k in sections if k.startswith(want)), None)
+        if key is not None:
+            rest = text[sections[key]:]
+            nxt = re.search(r"^##\s", rest, flags=re.M)
+            return rest[:nxt.start()] if nxt else rest
+    if name:
+        sys.exit(f"section not found: {name}")
+    return text
+
+
 def cmd_readability(argv: list[str]) -> None:
+    section = None
+    if "--section" in argv:
+        i = argv.index("--section")
+        section = argv[i + 1]
+        del argv[i:i + 2]
     if not argv:
-        sys.exit("usage: li.py readability <file or text>")
-    arg = " ".join(argv)
+        sys.exit("usage: li.py readability <file or text> [--section 'Version A']")
     p = Path(argv[0])
-    text = p.read_text(encoding="utf-8") if len(argv) == 1 and p.is_file() else arg
-    text = re.sub(r"^---.*?---\s*", "", text, flags=re.S)  # front matter
-    text = re.sub(r"^#.*$", "", text, flags=re.M)            # markdown headings
-    sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n+", text) if re.search(r"[A-Za-z]", x)]
-    words = re.findall(r"[A-Za-z][A-Za-z'’-]*", text)
+    text = p.read_text(encoding="utf-8") if len(argv) == 1 and p.is_file() else " ".join(argv)
+    text = re.sub(r"^---.*?---\s*", "", text, flags=re.S)
+    text = extract_section(text, section)
+    text = re.sub(r"^#.*$", "", text, flags=re.M)
+    text = re.sub(r"```", "", text)
+    # Lines inside a paragraph are one flow; a line without end punctuation runs into the next.
+    paragraphs = [" ".join(l.strip() for l in para.splitlines() if l.strip()) for para in re.split(r"\n\s*\n", text)]
+    sentences = []
+    for para in paragraphs:
+        sentences += [x.strip() for x in re.split(r"(?<=[.!?])[\"'”’)]*\s+", para) if re.search(r"[A-Za-z]", x)]
+    words = re.findall(r"[A-Za-z][A-Za-z'’-]*", " ".join(paragraphs))
     if not words or not sentences:
         sys.exit("no text")
     syl = [syllables(w) for w in words]
