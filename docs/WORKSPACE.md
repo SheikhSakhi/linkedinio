@@ -6,6 +6,8 @@ A folder is a workspace when it has `linkedinio.yaml` at its root. Skills look i
 
 ```
 <your-repo>/
+├── CLAUDE.md                  runbook every session follows (loads the engine even without the plugin)
+├── .claude/settings.json      installs the linkedinio plugin for this repo
 ├── linkedinio.yaml            settings: name, language, cadence, audience mix, link policy, engine version
 ├── context/                   written by /li-onboard, refined by the learner; every agent reads it
 │   ├── thesis.md              your point of view: the beliefs every post returns to (most important file)
@@ -15,7 +17,8 @@ A folder is a workspace when it has `linkedinio.yaml` at its root. Skills look i
 │   ├── destination.md         where clicks go and "the food": what each audience sees when it lands
 │   ├── voice.md               how you sound: Do / Don't / Sounds right / Sounds wrong, LinkedIn form rules
 │   ├── pillars.md             content pillars per audience, with the mix
-│   └── boundaries.md          compliance, consent, claims, topics to avoid
+│   ├── boundaries.md          compliance, consent, claims, topics to avoid
+│   └── voice-*.md             optional extra voices (e.g. voice-captions.md); the writer reads all of them
 ├── research/
 │   ├── YYYY-MM-DD-<topic>.md  research reports with sources
 │   ├── audience-language.md   verbatim phrases mined from where the audience talks (grows over time)
@@ -23,7 +26,8 @@ A folder is a workspace when it has `linkedinio.yaml` at its root. Skills look i
 ├── ideas/
 │   └── backlog.md             scored ideas (the idea engine writes here; used ideas are marked)
 ├── posts/
-│   ├── drafts/<slug>.md       strategy brief + versions + critic report
+│   ├── NEXT.md                always the single best ready-to-post draft (what the owner opens first)
+│   ├── drafts/<slug>.md       front matter status: draft → ready → posted | rejected; brief + versions + critic
 │   └── published/<slug>.md    the final text as posted, date, audience, pillar, hook type, UTM link
 └── insights/
     ├── history.md             one row per post: rating, your edits, results

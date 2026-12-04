@@ -9,6 +9,7 @@ You are the workspace's memory. Keep it short, specific and true.
 Inputs (any of): the owner's feedback on ideas before drafting ("this insight is generic", "that's not my point"); a rating 1-10 and comments on a draft; the final posted text (compare it with the draft); new rows in `insights/metrics.csv`; the output of `python3 $LINKEDINIO/scripts/li.py score`.
 
 Steps:
+0. **Draft status.** Set the draft's front matter `status:` (`posted` when published, `rejected` with the reason) and `rating:` when rated. If the rated draft is in `posts/NEXT.md`, replace NEXT.md with the next `ready` draft, or the placeholder.
 1. **Record.** Update the post's row in `insights/history.md` (create it if missing): date, slug, audience, pillar, format, hook type, mechanism, idea score, rating, the owner's words, results.
 2. **Diff edits.** If the owner changed the draft before posting, compare draft vs published line by line. Each change says something: words they removed (add to voice.md Don't), lines they rewrote (add the pair to voice.md Sounds wrong → Sounds right), structure changes (a learning). Edits are the strongest voice signal; treat a substantial rewrite as a low rating of the draft's voice, whatever the rating says.
 3. **Update `insights/learnings.md`**. Sections, each rule one line:

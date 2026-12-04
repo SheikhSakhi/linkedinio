@@ -64,6 +64,22 @@ class LiTest(unittest.TestCase):
         self.assertGreater(g(hard), 12)
         self.assertIn("long words", hard.stdout)
 
+    def test_status(self):
+        run("init", ".", cwd=self.ws)
+        self.assertTrue((self.ws / "CLAUDE.md").exists())
+        self.assertTrue((self.ws / ".claude" / "settings.json").exists())
+        (self.ws / "ideas" / "backlog.md").write_text(
+            "## New\n### I-001 · Good\n- Audience: patients\n- Score: x = 33/40\n- Status: new\n"
+            "### I-002 · Needs me\n- Audience: doctors\n- Score: x = 35/40\n- Status: new · needs owner input\n"
+            "## Used and dropped\n### I-003 · Old\n- Score: x = 39/40\n- Status: dropped\n")
+        (self.ws / "posts" / "drafts" / "2026-12-01-a.md").write_text("---\naudience: patients\nstatus: ready\n---\nx\n")
+        r = run("status", "--json", cwd=self.ws)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        self.assertEqual([i["id"] for i in out["ideas_ready"]], ["I-001"])
+        self.assertEqual([i["id"] for i in out["needs_owner"]], ["I-002"])
+        self.assertEqual(len(out["drafts_to_rate"]), 1)
+
     def test_bad_metric_rejected(self):
         run("init", ".", cwd=self.ws)
         r = run("add-metrics", "a", "likes=5", cwd=self.ws)

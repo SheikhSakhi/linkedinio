@@ -7,6 +7,7 @@ Commands:
   add-metrics <slug> key=value ...   append or update a row in insights/metrics.csv
   score [--json]                     score every post with metrics against the workspace median
   readability <file or text>         reading grade, long sentences and long words (plain-words check)
+  status [--json]                    pipeline view: drafts to rate, ideas ready, owner input needed, audience mix
 
 Run from inside a workspace (a folder with linkedinio.yaml) or pass --workspace <dir>.
 Standard library only.
@@ -239,6 +240,81 @@ def cmd_readability(argv: list[str]) -> None:
         print("long words (4+ syllables), check each is needed or explained: " + ", ".join(hard))
 
 
+def parse_mix(ws: Path) -> dict[str, float]:
+    mix, inside = {}, False
+    for line in (ws / "linkedinio.yaml").read_text(encoding="utf-8").splitlines():
+        if line.startswith("audience_mix:"):
+            inside = True
+            continue
+        if inside:
+            m = re.match(r"^\s+([\w-]+):\s*([0-9.]+)", line)
+            if m:
+                mix[m.group(1)] = float(m.group(2))
+            elif line.strip() and not line.startswith((" ", "\t")):
+                break
+    return mix
+
+
+def parse_ideas(ws: Path) -> list[dict]:
+    path = ws / "ideas" / "backlog.md"
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8").split("## Used and dropped")[0]
+    ideas = []
+    for block in re.split(r"^### ", text, flags=re.M)[1:]:
+        head = block.splitlines()[0]
+        score = re.search(r"=\s*(\d+)\s*/\s*40", block)
+        status = re.search(r"- Status:\s*(.+)", block)
+        aud = re.search(r"- Audience:\s*([\w-]+)", block)
+        st = status.group(1).strip() if status else ""
+        ideas.append({"id": head.split(" ")[0], "title": head.split("·", 1)[-1].strip(),
+                      "score": int(score.group(1)) if score else 0, "status": st,
+                      "audience": aud.group(1) if aud else "?",
+                      "needs_owner": "needs" in st.lower() or "hold" in st.lower(),
+                      "used": st.startswith(("drafted", "posted", "dropped"))})
+    return ideas
+
+
+def cmd_status(ws: Path, argv: list[str]) -> None:
+    drafts, published = [], []
+    for folder, bucket in (("drafts", drafts), ("published", published)):
+        d = ws / "posts" / folder
+        for p in sorted(d.glob("*.md")) if d.is_dir() else []:
+            m = front_matter(p)
+            bucket.append({"slug": p.stem, "status": m.get("status", "draft" if folder == "drafts" else "posted"),
+                           "audience": m.get("audience", "?"), "rating": m.get("rating", "")})
+    pub_slugs = {p["slug"] for p in published}
+    to_rate = [d for d in drafts if d["slug"] not in pub_slugs and not d["rating"] and d["status"] in ("draft", "ready")]
+    ideas = [i for i in parse_ideas(ws) if not i["used"]]
+    ready = sorted([i for i in ideas if not i["needs_owner"] and i["score"] >= 30], key=lambda i: -i["score"])
+    needs = [i for i in ideas if i["needs_owner"]]
+    mix = parse_mix(ws)
+    recent = [p for p in published if p["slug"][:10] >= (date.today().fromordinal(date.today().toordinal() - 14)).isoformat()]
+    actual = {a: sum(1 for p in recent if p["audience"] == a) / len(recent) if recent else 0.0 for a in mix}
+    behind = sorted(mix, key=lambda a: actual[a] - mix[a])
+    metrics = {r["slug"] for r in read_metrics(ws)}
+    no_results = [p["slug"] for p in published if p["slug"] not in metrics and p["slug"][:10] <= date.today().fromordinal(date.today().toordinal() - 7).isoformat()]
+    out = {"drafts_to_rate": to_rate, "ideas_ready": ready, "needs_owner": needs, "published": len(published),
+           "published_14d": len(recent), "mix_target": mix, "mix_14d": actual, "next_audience": behind[0] if behind else None,
+           "results_due": no_results}
+    if "--json" in argv:
+        print(json.dumps(out, indent=2))
+        return
+    print(f"published: {len(published)} total, {len(recent)} in 14 days · next audience by mix: {out['next_audience']}")
+    print("mix 14d vs target: " + ", ".join(f"{a} {actual[a]:.0%}/{mix[a]:.0%}" for a in mix))
+    print(f"\ndrafts waiting for your rating ({len(to_rate)}):")
+    for d in to_rate:
+        print(f"  - {d['slug']} ({d['audience']})")
+    print(f"\nideas ready to write, 30+/40 ({len(ready)}):")
+    for i in ready[:8]:
+        print(f"  - {i['id']} {i['score']}/40 {i['audience']}: {i['title']}")
+    print(f"\nneed your input ({len(needs)}):")
+    for i in needs:
+        print(f"  - {i['id']} {i['audience']}: {i['status']}")
+    if no_results:
+        print("\nresults due (posted 7+ days ago, no metrics): " + ", ".join(no_results))
+
+
 def main() -> None:
     argv = sys.argv[1:]
     if not argv or argv[0] in {"-h", "--help", "help"}:
@@ -252,6 +328,9 @@ def main() -> None:
     elif cmd == "add-metrics":
         ws = find_workspace(rest)
         cmd_add_metrics(ws, rest)
+    elif cmd == "status":
+        ws = find_workspace(rest)
+        cmd_status(ws, rest)
     elif cmd == "readability":
         cmd_readability(rest)
     elif cmd == "score":

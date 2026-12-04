@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "linkedinio": {
+      "source": { "source": "github", "repo": "SheikhSakhi/linkedinio" }
+    }
+  },
+  "enabledPlugins": {
+    "linkedinio@linkedinio": true
+  }
+}
